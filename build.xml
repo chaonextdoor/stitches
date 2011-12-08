@@ -44,27 +44,17 @@
     <!-- * build * -->
     <target name="prod"
         description="Builds project files for production use"
-        depends="
-            increment,
-            -load.properties,
-            -clean,
-            -init,
-            -readme,
-            -docco,
-            -concat,
-            -minify,
-            -copy-depends,
-            -zip,
-            -commit">
+        depends="increment,-load.properties,-clean,-init,-readme,-docco,-concat,-minify,-copy-depends,-zip,-commit">
     </target>
                 
     <target name="pages"
         description="Builds project pages (and prod)"
-        depends="
-            prod,
-            -gh-pages-update,
-            -gh-pages-commit">
+        depends="prod,-gh-pages-update,-gh-pages-commit">
     </target>
-    
-    
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
